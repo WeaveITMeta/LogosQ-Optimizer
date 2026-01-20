@@ -1,0 +1,39 @@
+[package]
+name = "logosq-optimizer"
+version = "0.1.0"
+edition = "2021"
+authors = ["LogosQ Team"]
+description = "Classical optimizers for variational quantum algorithms"
+license = "MIT"
+repository = "https://github.com/WeaveITMeta/LogosQ-Optimizer"
+documentation = "https://docs.rs/logosq-optimizer"
+readme = "README.md"
+keywords = ["quantum", "optimization", "vqe", "gradient", "autodiff"]
+categories = ["science", "algorithms", "mathematics"]
+rust-version = "1.70"
+
+[features]
+default = []
+gpu = ["cudarc"]
+autodiff = []
+blas = ["ndarray-linalg"]
+
+[dependencies]
+ndarray = "0.15"
+ndarray-linalg = { version = "0.16", optional = true }
+num-traits = "0.2"
+thiserror = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+tracing = "0.1"
+rand = "0.8"
+
+# Optional GPU support
+cudarc = { version = "0.10", optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+approx = "0.5"
+
+[[bench]]
+name = "optimizer_benchmarks"
+harness = false
